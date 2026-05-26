@@ -1,0 +1,343 @@
+-- W.G HUB | DECORATED VERSION
+
+local UIS = game:GetService("UserInputService")
+local TextChatService = game:GetService("TextChatService")
+
+pcall(function()
+	game.CoreGui:FindFirstChild("WGHUB"):Destroy()
+end)
+
+-- GUI
+local Gui = Instance.new("ScreenGui")
+Gui.Name = "WGHUB"
+Gui.Parent = game.CoreGui
+Gui.ResetOnSpawn = false
+
+-- BOTÃO ABRIR
+local Open = Instance.new("TextButton")
+Open.Parent = Gui
+Open.Size = UDim2.new(0,120,0,40)
+Open.Position = UDim2.new(0,20,0.5,-20)
+Open.BackgroundColor3 = Color3.fromRGB(25,25,25)
+Open.BackgroundTransparency = 0.1
+Open.BorderSizePixel = 0
+Open.Text = "W.G HUB"
+Open.TextColor3 = Color3.new(1,1,1)
+Open.TextScaled = true
+Open.Font = Enum.Font.GothamBold
+
+local OpenCorner = Instance.new("UICorner")
+OpenCorner.CornerRadius = UDim.new(1,0)
+OpenCorner.Parent = Open
+
+local OpenStroke = Instance.new("UIStroke")
+OpenStroke.Parent = Open
+OpenStroke.Color = Color3.fromRGB(70,70,70)
+OpenStroke.Transparency = 0.3
+
+-- MENU
+local Main = Instance.new("Frame")
+Main.Parent = Gui
+Main.Size = UDim2.new(0,260,0,320)
+Main.Position = UDim2.new(0.5,-130,0.5,-160)
+Main.BackgroundColor3 = Color3.fromRGB(18,18,18)
+Main.BackgroundTransparency = 0.08
+Main.Visible = false
+Main.Active = true
+Main.BorderSizePixel = 0
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0,18)
+MainCorner.Parent = Main
+
+local MainStroke = Instance.new("UIStroke")
+MainStroke.Parent = Main
+MainStroke.Color = Color3.fromRGB(60,60,60)
+MainStroke.Transparency = 0.2
+
+-- GRADIENTE
+local Gradient = Instance.new("UIGradient")
+Gradient.Parent = Main
+Gradient.Color = ColorSequence.new{
+	ColorSequenceKeypoint.new(0,Color3.fromRGB(30,30,30)),
+	ColorSequenceKeypoint.new(1,Color3.fromRGB(18,18,18))
+}
+
+-- TOPO
+local Top = Instance.new("Frame")
+Top.Parent = Main
+Top.Size = UDim2.new(1,0,0,45)
+Top.BackgroundColor3 = Color3.fromRGB(28,28,28)
+Top.BorderSizePixel = 0
+
+local TopCorner = Instance.new("UICorner")
+TopCorner.CornerRadius = UDim.new(0,18)
+TopCorner.Parent = Top
+
+local TopFix = Instance.new("Frame")
+TopFix.Parent = Top
+TopFix.Size = UDim2.new(1,0,0,18)
+TopFix.Position = UDim2.new(0,0,1,-18)
+TopFix.BackgroundColor3 = Color3.fromRGB(28,28,28)
+TopFix.BorderSizePixel = 0
+
+-- TITULO
+local Title = Instance.new("TextLabel")
+Title.Parent = Top
+Title.BackgroundTransparency = 1
+Title.Size = UDim2.new(1,-110,1,0)
+Title.Position = UDim2.new(0,15,0,0)
+Title.Text = "W.G HUB"
+Title.TextColor3 = Color3.new(1,1,1)
+Title.TextScaled = true
+Title.Font = Enum.Font.GothamBold
+Title.TextXAlignment = Enum.TextXAlignment.Left
+
+-- LOGO ROBLOX GIRANDO
+local Logo = Instance.new("ImageLabel")
+Logo.Parent = Top
+Logo.Size = UDim2.new(0,24,0,24)
+Logo.Position = UDim2.new(1,-90,0.5,-12)
+Logo.BackgroundTransparency = 1
+Logo.Image = "rbxassetid://6031094678"
+Logo.ImageTransparency = 0.1
+
+task.spawn(function()
+
+	while Logo and Logo.Parent do
+
+		Logo.Rotation = Logo.Rotation + 0.35
+
+		if Logo.Rotation >= 360 then
+			Logo.Rotation = 0
+		end
+
+		task.wait(0.02)
+	end
+end)
+
+-- LINHA DECORATIVA
+local Line = Instance.new("Frame")
+Line.Parent = Main
+Line.Size = UDim2.new(1,-20,0,2)
+Line.Position = UDim2.new(0,10,0,52)
+Line.BackgroundColor3 = Color3.fromRGB(70,70,70)
+Line.BorderSizePixel = 0
+
+-- BOTÃO APAGAR
+local Delete = Instance.new("TextButton")
+Delete.Parent = Top
+Delete.Size = UDim2.new(0,18,0,18)
+Delete.Position = UDim2.new(1,-55,0.5,-9)
+Delete.BackgroundColor3 = Color3.fromRGB(120,120,120)
+Delete.Text = ""
+Delete.BorderSizePixel = 0
+
+local DeleteCorner = Instance.new("UICorner")
+DeleteCorner.CornerRadius = UDim.new(1,0)
+DeleteCorner.Parent = Delete
+
+-- BOTÃO ESCONDER
+local Close = Instance.new("TextButton")
+Close.Parent = Top
+Close.Size = UDim2.new(0,18,0,18)
+Close.Position = UDim2.new(1,-30,0.5,-9)
+Close.BackgroundColor3 = Color3.fromRGB(220,60,60)
+Close.Text = ""
+Close.BorderSizePixel = 0
+
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(1,0)
+CloseCorner.Parent = Close
+
+-- CONTAINER
+local Container = Instance.new("Frame")
+Container.Parent = Main
+Container.BackgroundTransparency = 1
+Container.Size = UDim2.new(1,0,1,-65)
+Container.Position = UDim2.new(0,0,0,65)
+
+-- LAYOUT
+local Layout = Instance.new("UIListLayout")
+Layout.Parent = Container
+Layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+Layout.Padding = UDim.new(0,10)
+
+local Padding = Instance.new("UIPadding")
+Padding.Parent = Container
+Padding.PaddingTop = UDim.new(0,10)
+
+-- CHAT
+local function SendChat(msg)
+
+	pcall(function()
+
+		if TextChatService.ChatVersion == Enum.ChatVersion.TextChatService then
+
+			local Channels = TextChatService:FindFirstChild("TextChannels")
+
+			if Channels and Channels:FindFirstChild("RBXGeneral") then
+				Channels.RBXGeneral:SendAsync(msg)
+			end
+
+		else
+
+			game.ReplicatedStorage
+				.DefaultChatSystemChatEvents
+				.SayMessageRequest
+				:FireServer(msg,"All")
+
+		end
+	end)
+end
+
+-- LIMPAR MENU
+local function ClearMenu()
+
+	for _,v in pairs(Container:GetChildren()) do
+
+		if not v:IsA("UIListLayout") and not v:IsA("UIPadding") then
+			v:Destroy()
+		end
+	end
+end
+
+-- CRIAR BOTÃO
+local function CreateButton(text,callback)
+
+	local Button = Instance.new("TextButton")
+	Button.Parent = Container
+	Button.Size = UDim2.new(0,200,0,42)
+	Button.BackgroundColor3 = Color3.fromRGB(35,35,35)
+	Button.BackgroundTransparency = 0.08
+	Button.BorderSizePixel = 0
+	Button.Text = text
+	Button.TextColor3 = Color3.new(1,1,1)
+	Button.TextScaled = true
+	Button.Font = Enum.Font.GothamMedium
+
+	local Corner = Instance.new("UICorner")
+	Corner.CornerRadius = UDim.new(0,12)
+	Corner.Parent = Button
+
+	local Stroke = Instance.new("UIStroke")
+	Stroke.Parent = Button
+	Stroke.Color = Color3.fromRGB(70,70,70)
+	Stroke.Transparency = 0.4
+
+	Button.MouseButton1Click:Connect(callback)
+end
+
+-- MENU PRINCIPAL
+local function OpenMainMenu()
+
+	ClearMenu()
+
+	CreateButton("⚔ Combate",function()
+
+		ClearMenu()
+
+		CreateButton("//RENDER",function()
+			SendChat("//RENDER")
+		end)
+
+		CreateButton("//MATT",function()
+			SendChat("//MATT")
+		end)
+
+		CreateButton("//PD PERM",function()
+			SendChat("//PD PERM")
+		end)
+
+		CreateButton("← Voltar",function()
+			OpenMainMenu()
+		end)
+
+	end)
+
+	CreateButton("🛠 Suporte",function()
+
+		ClearMenu()
+
+		CreateButton("//KIT",function()
+			SendChat("//KIT")
+		end)
+
+		CreateButton("//CARREGAR",function()
+			SendChat("//CARREGAR")
+		end)
+
+		CreateButton("//ARRASTAR",function()
+			SendChat("//ARRASTAR")
+		end)
+
+		CreateButton("← Voltar",function()
+			OpenMainMenu()
+		end)
+
+	end)
+end
+
+OpenMainMenu()
+
+-- ABRIR
+Open.MouseButton1Click:Connect(function()
+	Main.Visible = true
+	Open.Visible = false
+end)
+
+-- ESCONDER
+Close.MouseButton1Click:Connect(function()
+	Main.Visible = false
+	Open.Visible = true
+end)
+
+-- APAGAR
+Delete.MouseButton1Click:Connect(function()
+	Gui:Destroy()
+end)
+
+-- DRAG SYSTEM
+local dragging = false
+local dragInput
+local dragStart
+local startPos
+
+Top.InputBegan:Connect(function(input)
+
+	if input.UserInputType == Enum.UserInputType.MouseButton1 then
+
+		dragging = true
+		dragStart = input.Position
+		startPos = Main.Position
+
+		input.Changed:Connect(function()
+
+			if input.UserInputState == Enum.UserInputState.End then
+				dragging = false
+			end
+		end)
+	end
+end)
+
+Top.InputChanged:Connect(function(input)
+
+	if input.UserInputType == Enum.UserInputType.MouseMovement then
+		dragInput = input
+	end
+end)
+
+UIS.InputChanged:Connect(function(input)
+
+	if input == dragInput and dragging then
+
+		local delta = input.Position - dragStart
+
+		Main.Position = UDim2.new(
+			startPos.X.Scale,
+			startPos.X.Offset + delta.X,
+			startPos.Y.Scale,
+			startPos.Y.Offset + delta.Y
+		)
+	end
+end)
